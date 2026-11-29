@@ -1,5 +1,5 @@
 // com/pulkit/learning/basicApp/Alien.java
-package com.pulkit.learning.basicApp;
+package com.pulkit.learning.basicApp.model;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
@@ -9,13 +9,16 @@ import org.springframework.stereotype.Component;
 @Component
 public class Alien {
     Computer obj;
-    int age;
+    @Value("1500")
+    public int age;
+
+    public Computer getObj() {
+        return obj;
+    }
 
     @Autowired
-    public Alien(@Qualifier("desktop") Computer obj, @Value("53") int age){
+    @Qualifier("laptop")
+    public void setObj(Computer obj) {
         this.obj = obj;
-        this.age = age;
-        obj.compile();
-        System.out.println("age is : " + age);
     }
 }

@@ -1,5 +1,5 @@
 // com/pulkit/learning/basicApp/Laptop.java
-package com.pulkit.learning.basicApp;
+package com.pulkit.learning.basicApp.model;
 
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
