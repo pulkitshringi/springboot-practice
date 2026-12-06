@@ -17,9 +17,9 @@
 </form>
 <h3>form for Alien -></h3>
 <form action="alienResult">
-    <label for id="aId">Alien ID: </label>
+    <label for="aId">Alien ID: </label>
     <input type="number" id="aId" name="aId"><br>
-    <label for id="aName">Alien Name: </label>
+    <label for="aName">Alien Name: </label>
     <input type="text" id="aName" name="aName"><br>
     <button>Submit</button>
 </form>

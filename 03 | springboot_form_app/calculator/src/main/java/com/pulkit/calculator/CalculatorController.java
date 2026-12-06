@@ -28,10 +28,23 @@ public class CalculatorController {
         return mv; // returning the view
     }
 
+    @ModelAttribute("alien")
+    public Alien getAlienObj(){
+        return new Alien();
+    }
     @RequestMapping("/alienResult")
-    public String addAlien(@ModelAttribute("specialAlien") Alien alien){
-        System.out.println(alien.getaName());
-        System.out.println(alien.getaId());
+    public String addAlien(){
+
         return "alienResult";
+    }
+
+    @ModelAttribute("courseName")
+    public String getCourseName(){
+        return "Java prog language.";
+    }
+
+    @RequestMapping("/other")
+    public String other(){
+        return "others";
     }
 }
