@@ -4,7 +4,7 @@
 <html>
 <head>
     <title>"springboot calculator</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <h3>Welcome to springboot calculator</h3>
