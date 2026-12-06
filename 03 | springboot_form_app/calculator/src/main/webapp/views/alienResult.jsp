@@ -7,15 +7,15 @@
 <body>
     <h3>Welcome!</h3>
     <p>
-        <%=request.getAttribute("alien")%> <br/>
-        ${requestScope.get("alien")} <br/>
-        ${alien} <br/> <!-- recommended -->
+        <%=request.getAttribute("specialAlien")%> <br/>
+        ${requestScope.get("specialAlien")} <br/>
+        ${specialAlien} <br/> <!-- recommended -->
     </p>
 <h3>now printing individual stuff -></h3>
     <p>
-        <%=((Alien) request.getAttribute("alien")).getaName()%> <br/>
-        ${requestScope.get("alien").getaName()} <br/>
-        ${alien.getaName()} <br/> <!-- recommended -->
+        <%=((Alien) request.getAttribute("specialAlien")).getaName()%> <br/>
+        ${requestScope.get("specialAlien").getaName()} <br/>
+        ${specialAlien.getaName()} <br/> <!-- recommended -->
     </p>
 </body>
 </html>

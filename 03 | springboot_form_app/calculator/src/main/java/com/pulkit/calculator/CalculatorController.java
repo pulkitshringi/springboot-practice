@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.HttpRequestHandler;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.ModelAndView;
@@ -28,12 +29,9 @@ public class CalculatorController {
     }
 
     @RequestMapping("/alienResult")
-    public ModelAndView addAlien(@RequestParam("aId") int aId, @RequestParam("aName") String aName, ModelAndView mv){
-        Alien alien = new Alien();
-        alien.setaId(aId);
-        alien.setaName(aName);
-        mv.addObject(alien);
-        mv.setViewName("alienResult");
-        return mv;
+    public String addAlien(@ModelAttribute("specialAlien") Alien alien){
+        System.out.println(alien.getaName());
+        System.out.println(alien.getaId());
+        return "alienResult";
     }
 }
