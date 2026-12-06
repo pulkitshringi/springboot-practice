@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+         https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <!-- Register Spring's DispatcherServlet -->
+    <servlet>
+        <servlet-name>pookiDispatcher</servlet-name>
+
+        <servlet-class>
+            org.springframework.web.servlet.DispatcherServlet
+        </servlet-class>
+
+<!--        &lt;!&ndash; Tell DispatcherServlet where Spring configuration is &ndash;&gt;-->
+<!--        <init-param>-->
+<!--            <param-name>contextConfigLocation</param-name>-->
+<!--            <param-value>/WEB-INF/spring-servlet.xml</param-value>-->
+<!--        </init-param>-->
+
+        <!-- Load DispatcherServlet when Tomcat starts -->
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <!-- Send incoming requests to DispatcherServlet -->
+    <servlet-mapping>
+        <servlet-name>pookiDispatcher</servlet-name>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+
+</web-app>
