@@ -9,6 +9,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.HttpRequestHandler;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.ModelAndView;
 
 @Controller
 public class CalculatorController {
@@ -19,9 +20,20 @@ public class CalculatorController {
     }
 
     @RequestMapping("/result")
-    public String Output(@RequestParam("no1")int blah1, @RequestParam("no2") int blah2, Model obj){ // directly passing variable here
+    public ModelAndView output(@RequestParam("no1")int blah1, @RequestParam("no2") int blah2, ModelAndView mv){
         int result = blah1 + blah2;
-        obj.addAttribute("result", result);
-        return "result";
+        mv.addObject("result", result); // setting object here
+        mv.setViewName("result"); // setting view here
+        return mv; // returning the view
+    }
+
+    @RequestMapping("/alienResult")
+    public ModelAndView addAlien(@RequestParam("aId") int aId, @RequestParam("aName") String aName, ModelAndView mv){
+        Alien alien = new Alien();
+        alien.setaId(aId);
+        alien.setaName(aName);
+        mv.addObject(alien);
+        mv.setViewName("alienResult");
+        return mv;
     }
 }

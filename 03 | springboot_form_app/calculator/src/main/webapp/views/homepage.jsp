@@ -15,6 +15,14 @@
     <input type="number" name="no2" id="no2"><br>
     <button>Calculate Addition</button>
 </form>
+<h3>form for Alien -></h3>
+<form action="alienResult">
+    <label for id="aId">Alien ID: </label>
+    <input type="number" id="aId" name="aId"><br>
+    <label for id="aName">Alien Name: </label>
+    <input type="text" id="aName" name="aName"><br>
+    <button>Submit</button>
+</form>
 </body>
 </html>
 
