@@ -1,4 +1,5 @@
-package com.pulkit.job;
+// com/pulkit/job/Job.java
+package com.pulkit.job.model;
 
 public class Job {
     int jobId;

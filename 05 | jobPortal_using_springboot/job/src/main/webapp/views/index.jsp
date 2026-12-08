@@ -1,7 +1,9 @@
+<!-- src/main/webapp/views/index.jsp -->
 <%@page language="java" %>
 <html>
 <head>
     <title>Job portal</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
     <h3>Pulkit's Job Portal</h3>

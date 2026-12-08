@@ -1,10 +1,12 @@
+<!-- src/main/webapp/views/addJob.jsp -->
 <%@page language="java" %>
 <html>
 <head>
     <title>Add a job</title>
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <form action="/add">
+    <form action="/add" method="post">
         <label for="jobId">Enter Job Id: </label>
         <input type="number" id="jobId" name="jobId"><br><br>
 
