@@ -1,63 +1,20 @@
-// com/pulkit/job/Job.java
+// com/pulkit/job/model/Job.java
 package com.pulkit.job.model;
 
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import org.springframework.stereotype.Component;
+
+// Plain data class (not a Spring bean): a new Job is created for every form submission
+@Data  // Getters, setters, toString(), equals(), hashCode()
+@NoArgsConstructor
+@AllArgsConstructor
+@Component
 public class Job {
-    int jobId;
-    String jobProfile;
-    String jobDescription;
-    int jobReqExperience;
-    String jobStack;
-
-
-    public int getJobId() {
-        return jobId;
-    }
-
-    public void setJobId(int jobId) {
-        this.jobId = jobId;
-    }
-
-    public String getJobProfile() {
-        return jobProfile;
-    }
-
-    public void setJobProfile(String jobProfile) {
-        this.jobProfile = jobProfile;
-    }
-
-    public String getJobDescription() {
-        return jobDescription;
-    }
-
-    public void setJobDescription(String jobDescription) {
-        this.jobDescription = jobDescription;
-    }
-
-    public int getJobReqExperience() {
-        return jobReqExperience;
-    }
-
-    public void setJobReqExperience(int jobReqExperience) {
-        this.jobReqExperience = jobReqExperience;
-    }
-
-    public String getJobStack() {
-        return jobStack;
-    }
-
-    public void setJobStack(String jobStack) {
-        this.jobStack = jobStack;
-    }
-
-
-    @Override
-    public String toString() {
-        return "Job{" +
-                "jobId=" + jobId +
-                ", jobProfile='" + jobProfile + '\'' +
-                ", jobDescription='" + jobDescription + '\'' +
-                ", jobReqExperience=" + jobReqExperience +
-                ", jobStack='" + jobStack + '\'' +
-                '}';
-    }
+    private int jobId;
+    private String jobProfile;
+    private String jobDescription;
+    private int jobReqExperience;
+    private String jobStack;
 }
