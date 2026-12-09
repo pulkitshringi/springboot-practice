@@ -1,3 +1,4 @@
+// react-setup/src/App.js
 import './App.css';
 import Search from './components/Search';
 

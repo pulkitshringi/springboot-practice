@@ -1,3 +1,4 @@
+// react-setup/src/components/Search.jsx
 import React from 'react'
 import {
     AppBar,
@@ -15,7 +16,7 @@ const Search = () => {
 
     useEffect(() => {
         const fetchInitialPosts = async () => {
-            const response = await axios.get(`http://localhost:8000/posts`);
+            const response = await axios.get(`http://localhost:8080/jobs`);
             console.log(response);
             setPost(response.data);
         }
@@ -39,25 +40,25 @@ const Search = () => {
       {post &&
         post.map((p) => {
           return (
-            <Grid key={p.id} item xs={12} md={6} lg={4}>
+            <Grid key={p.jobId} item xs={12} md={6} lg={4}>
               <Card sx={{ padding: "3%", overflow: "hidden", width: "84%" }}>
                 <Typography
                   variant="h5"
                   sx={{ fontSize: "2rem", fontWeight: "600" }}
                 >
-             {p.postProfile}
+             {p.jobProfile}
                 </Typography>
                 <Typography sx={{ color: "#585858", marginTop:"2%" }} variant="body" >
-                  Description: {p.postDesc}
+                  Description: {p.jobDescription}
                 </Typography>
                 <br />
                 <br />
                 <Typography variant="h6">
-                  Years of Experience: {p.reqExperience} years
+                  Years of Experience: {p.jobReqExperience} years
                 </Typography>
 
                 <Typography gutterBottom  variant="body">Skills : </Typography>
-                {p.postTechStack.map((s, i) => {
+                {p.jobStack.map((s, i) => {
                   return (
                     <Typography variant="body" gutterBottom key={i}>
                       {s} .

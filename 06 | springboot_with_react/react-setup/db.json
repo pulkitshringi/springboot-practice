@@ -1,39 +1,62 @@
 {
   "posts": [
     {
-      "id": 1,
-      "postProfile":"Java Developer",
-      "postDesc":"should be good",
-      "reqExperience":5,
-      "postTechStack":[
+      "id": "1",
+      "postProfile": "Java Developer",
+      "postDesc": "should be good",
+      "reqExperience": 5,
+      "postTechStack": [
         "Java",
         "Js",
         "Ts"
       ]
     },
     {
-      "id": 2,
-      "postProfile":"Ts Developer",
-      "postDesc":"should be good",
-      "reqExperience":5,
-      "postTechStack":[
+      "id": "2",
+      "postProfile": "Ts Developer",
+      "postDesc": "should be good",
+      "reqExperience": 5,
+      "postTechStack": [
         "Java",
         "Js",
         "Ts"
       ]
     },
     {
-      "id": 3,
-      "postProfile":"Js Developer",
-      "postDesc":"should be good",
-      "reqExperience":5,
-      "postTechStack":[
+      "id": "3",
+      "postProfile": "Js Developer",
+      "postDesc": "should be good",
+      "reqExperience": 5,
+      "postTechStack": [
         "Java",
         "Js",
         "Ts"
+      ]
+    },
+    {
+      "id": "9bgbqW7Pp6A",
+      "postProfile": "Pulkit Java developer",
+      "postDesc": "should be very very good ",
+      "reqExperience": 1,
+      "postTechStack": [
+        "Java",
+        "Js",
+        "Springboot",
+        "MicroService"
+      ]
+    },
+    {
+      "id": "qUolt_POm-M",
+      "postProfile": "Pulkit Java developer",
+      "postDesc": "should be very very good ",
+      "reqExperience": 1,
+      "postTechStack": [
+        "Java",
+        "Js",
+        "Springboot",
+        "MicroService"
       ]
     }
-  ]
-
-
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
