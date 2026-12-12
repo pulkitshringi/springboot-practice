@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Node / React (reinstall with `npm install`)
+node_modules/
+dist/
+build/
+
+# Maven / Java build output
+target/
+*.class
+
+# Logs
+*.log
