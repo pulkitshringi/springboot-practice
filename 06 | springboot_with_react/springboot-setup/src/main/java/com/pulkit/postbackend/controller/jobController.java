@@ -8,6 +8,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Web layer: the REST API that the React app calls.
@@ -22,8 +23,14 @@ public class JobController {
     @Autowired
     JobService jobService;
 
+    /** go to /load url to load demo data in beginning */
+    @GetMapping("/load")
+    public void loadData(){
+        jobService.loadDemoData();
+    }
+
     /** GET /jobs : returns every job as a JSON array. */
-    @GetMapping("/jobs") // use nouns (good naming conventions)
+    @GetMapping(path={"/","/jobs"}, produces = {"application/json"}) // use nouns (good naming conventions)
     public List<Job> getAllJobs(){
         return jobService.getAllJobs();
     };
@@ -33,7 +40,7 @@ public class JobController {
      * {@code @PathVariable} reads the {id} part of the URL.
      * If no job has that id, the response is empty (status 200).
      */
-    @GetMapping("/jobs/{id}")
+    @GetMapping(path="/jobs/{id}", produces = {"application/json"})
     public Job getJob(@PathVariable int id){
         return jobService.getJob(id);
     };
@@ -42,14 +49,14 @@ public class JobController {
      * POST /jobs : adds a new job.
      * {@code @RequestBody} turns the JSON in the request body into a Job object.
      */
-    @PostMapping("/jobs")
+    @PostMapping(path="/jobs", consumes={"application/json"})
     public void addJob(@RequestBody Job job){
         jobService.addJob(job);
     }
 
     @PutMapping("/jobs/{id}")
     public void updateFullPost(@RequestBody Job job, @PathVariable int id){
-        jobService.updateFullPost(id, job);
+        jobService.updateFullPost(job); // id not needed anymore
     }
 
     /**
@@ -58,12 +65,17 @@ public class JobController {
      */
     @PatchMapping("/jobs/{id}")
     public void patchJob(@PathVariable int id, @RequestBody Job updates){
-        jobService.patchJob(id, updates);
+        jobService.patchJob(updates);
     }
 
     @DeleteMapping("/jobs/{id}")
     public void deleteJob(@PathVariable int id){
         jobService.deleteJob(id);
+    }
+
+    @GetMapping("/search/{searchQuery}")
+    public List<Job> searchResult(@PathVariable String searchQuery){
+      return jobService.searchResult(searchQuery);
     }
 }
 

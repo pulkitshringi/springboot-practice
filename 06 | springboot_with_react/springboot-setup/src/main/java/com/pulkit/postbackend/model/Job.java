@@ -1,6 +1,8 @@
 // com/pulkit/postbackend/model/Job.java
 package com.pulkit.postbackend.model;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -11,7 +13,9 @@ import java.util.List;
 @Data  // Getters, setters, toString(), equals(), hashCode()
 @NoArgsConstructor
 @AllArgsConstructor
+@Entity
 public class Job {
+    @Id
     private int jobId;
     private String jobProfile;
     private String jobDescription;

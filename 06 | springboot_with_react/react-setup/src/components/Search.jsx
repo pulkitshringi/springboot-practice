@@ -1,78 +1,94 @@
 // react-setup/src/components/Search.jsx
-import React from 'react'
-import {
-    AppBar,
-    Toolbar,
-    Box,
-    Card,
-    Grid,
-    Typography,
-  } from "@mui/material";
-  import axios from "axios";
-  import { useEffect, useState } from "react";
+// List page: search box + one JobCard per job
+//   /jobs           -> all jobs
+//   /search/:query  -> only the jobs that match, for example /search/Java
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
+import { Alert, Box, Button, Grid, TextField, Typography } from "@mui/material";
+import { deletePost, getAllPosts, searchPosts } from "../api/postApi";
+import JobCard from "./JobCard";
 
 const Search = () => {
-    const [post, setPost] = useState(null);
+  const [post, setPost] = useState(null);     // list of posts (null = not loaded yet)
+  const [query, setQuery] = useState("");     // text in the search box (what you type)
+  const [error, setError] = useState("");
 
-    useEffect(() => {
-        const fetchInitialPosts = async () => {
-            const response = await axios.get(`http://localhost:8080/jobs`);
-            console.log(response);
-            setPost(response.data);
-        }
-         fetchInitialPosts();
-      }, []);
+  const { query: urlQuery } = useParams();    // "Java" for /search/Java; undefined on /jobs
+  const q = urlQuery || "";
+  const navigate = useNavigate();
+  const location = useLocation();             // location.key changes on every navigation
+
+  // Runs when the page opens and every time the URL changes
+  // (a new search, Clear, or a click on the logo)
+  useEffect(() => {
+    setQuery(q); // show the URL's search text in the box
+    const loadPosts = async () => {
+      try {
+        const response = q ? await searchPosts(q) : await getAllPosts();
+        setPost(response.data);
+        setError("");
+      } catch (err) {
+        setError("Could not load posts. Is the backend running? (" + err.message + ")");
+        setPost([]);
+      }
+    };
+    loadPosts();
+  }, [q, location.key]);
+
+  // Search and Clear only change the URL; the useEffect above does the loading
+  const handleSearch = (e) => {
+    e.preventDefault(); // stop the form from reloading the page
+    const text = query.trim();
+    // encodeURIComponent makes spaces and symbols safe in the URL ("Spring Boot" -> "Spring%20Boot")
+    navigate(text ? `/search/${encodeURIComponent(text)}` : "/jobs");
+  };
+
+  const handleClear = () => {
+    navigate("/jobs");
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Delete this post?")) return;
+    try {
+      await deletePost(id);
+      setPost(post.filter((p) => p.jobId !== id)); // remove it from the screen
+    } catch (err) {
+      setError("Could not delete the post: " + err.message);
+    }
+  };
 
   return (
-        <Grid container spacing={2} sx={{ margin: "2%" }}>
-                  <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
-        <Toolbar>
- 
-          <Typography variant="h6" align='center' component="div" sx={{ flexGrow: 1 }}>
-            Job Portal
-          </Typography>
-        </Toolbar>
-      </AppBar>
-    </Box>
-      <Grid item xs={12} sx={12} md={12} lg={12}>
-      </Grid>
-      {post &&
-        post.map((p) => {
-          return (
+    <Box sx={{ padding: "2%" }}>
+      {/* Search box */}
+      <Box component="form" onSubmit={handleSearch} sx={{ display: "flex", gap: 2, mb: 3 }}>
+        <TextField
+          label="Search posts"
+          placeholder="e.g. Java"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          size="small"
+          fullWidth
+        />
+        <Button type="submit" variant="contained">Search</Button>
+        <Button variant="outlined" onClick={handleClear}>Clear</Button>
+      </Box>
+
+      {error && <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert>}
+
+      {post && post.length === 0 && !error && (
+        <Typography>No posts found.</Typography>
+      )}
+
+      <Grid container spacing={2}>
+        {post &&
+          post.map((p) => (
             <Grid key={p.jobId} item xs={12} md={6} lg={4}>
-              <Card sx={{ padding: "3%", overflow: "hidden", width: "84%" }}>
-                <Typography
-                  variant="h5"
-                  sx={{ fontSize: "2rem", fontWeight: "600" }}
-                >
-             {p.jobProfile}
-                </Typography>
-                <Typography sx={{ color: "#585858", marginTop:"2%" }} variant="body" >
-                  Description: {p.jobDescription}
-                </Typography>
-                <br />
-                <br />
-                <Typography variant="h6">
-                  Years of Experience: {p.jobReqExperience} years
-                </Typography>
-
-                <Typography gutterBottom  variant="body">Skills : </Typography>
-                {p.jobStack.map((s, i) => {
-                  return (
-                    <Typography variant="body" gutterBottom key={i}>
-                      {s} .
-                      {` `}
-                    </Typography>
-                  );
-                })}
-  
-              </Card>
+              <JobCard job={p} onDelete={handleDelete} />
             </Grid>
-          );
-        })}
-    </Grid>
-  )
-}
+          ))}
+      </Grid>
+    </Box>
+  );
+};
 
-export default Search
+export default Search;
