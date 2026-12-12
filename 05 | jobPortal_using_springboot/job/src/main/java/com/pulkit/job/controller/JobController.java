@@ -1,4 +1,4 @@
-// com/pulkit/job/JobController.java
+// com/pulkit/job/controller/JobController.java
 package com.pulkit.job.controller;
 
 import com.pulkit.job.model.Job;
