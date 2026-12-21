@@ -1,0 +1,10 @@
+<!-- src/main/resources/dummy-images/headphones.svg -->
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset="1" stop-color="#fcd34d"/></linearGradient></defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <path d="M140 150 V125 A60 60 0 0 1 260 125 V150" fill="none" stroke="#1f2937" stroke-width="12" stroke-linecap="round"/>
+  <rect x="122" y="135" width="36" height="62" rx="14" fill="#374151"/>
+  <rect x="242" y="135" width="36" height="62" rx="14" fill="#374151"/>
+  <text x="200" y="245" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#78350f">WH-1000XM5</text>
+  <text x="200" y="272" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#92400e">Sony · Headphone</text>
+</svg>
