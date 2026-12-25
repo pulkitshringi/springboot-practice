@@ -1,8 +1,11 @@
 // com/pulkit/learning/controller/config/SecurityConfig.java
-package com.pulkit.learning.controller.config;
+package com.pulkit.learning.config;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -10,12 +13,23 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
+    @Autowired
+    UserDetailsService userDetailsService;
+
+    @Bean
+    public AuthenticationProvider authProvider(){
+        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
+        provider.setPasswordEncoder(NoOpPasswordEncoder.getInstance()); // not using any encryption yet.
+        return provider;
+    };
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http){
@@ -26,22 +40,20 @@ public class SecurityConfig {
                 .build();
     }
 
-    @Bean
-    public UserDetailsService userDetailsService(){
-        UserDetails user1 = User.withDefaultPasswordEncoder() // no password encryption yet
-                .username("pulkit")
-                .password("pulkit@123")
-                .roles("USER")
-                .build();
-
-        UserDetails user2 = User.withDefaultPasswordEncoder()
-                .username("sophy")
-                .password("sophy@123")
-                .roles("ADMIN")
-                .build();
-
-        return new InMemoryUserDetailsManager(user1, user2);
+//        @Bean
+//        public UserDetailsService userDetailsService(){
+//            UserDetails user1 = User.withDefaultPasswordEncoder() // no password encryption yet
+//                    .username("pulkit")
+//                    .password("pulkit@123")
+//                    .roles("USER")
+//                    .build();
+//
+//            UserDetails user2 = User.withDefaultPasswordEncoder()
+//                    .username("sophy")
+//                    .password("sophy@123")
+//                    .roles("ADMIN")
+//                    .build();
+//
+//        return new InMemoryUserDetailsManager(user1, user2);
     }
-}
-
 

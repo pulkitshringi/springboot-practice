@@ -1,7 +1,9 @@
 // com/pulkit/learning/controller/Controller.java
 package com.pulkit.learning.controller;
 
+import com.pulkit.learning.repository.UserRepo;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.web.bind.annotation.*;
 
